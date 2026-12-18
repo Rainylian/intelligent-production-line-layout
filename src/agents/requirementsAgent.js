@@ -1,4 +1,4 @@
-import { equipmentFor, esc, sectionTitle } from './shared.js?v=17';
+import { equipmentFor, esc, sectionTitle } from './shared.js?v=18.76';
 
 
 // Agent 1: turn the user's natural-language production request into a draft workflow.
@@ -54,7 +54,7 @@ export function suggestedRequest(product) {
 }
 
 export function renderRequirementsPage(state) {
-  return `${sectionTitle('阶段 1 / 7', '需求梳理分级', '描述生产目标，需求分析 Agent 将需求转化为可讨论的设计条目。')}
+  return `${sectionTitle('第 1 步 / 5', '你想生产什么？', '先选第一条产线，再分析需求。可以直接使用示例，也可以改写生产要求。')}
     <div class="cols"><section class="panel"><h3>生产场景</h3>
       <label class="field">产品/生产线类型<select id="product">
         <option ${state.product === '饮料包装生产线' ? 'selected' : ''}>饮料包装生产线</option>
@@ -63,15 +63,15 @@ export function renderRequirementsPage(state) {
         <option ${state.product === '陶瓷餐盘生产线' ? 'selected' : ''}>陶瓷餐盘生产线</option>
         <option ${state.product === '自定义生产线' ? 'selected' : ''}>自定义生产线</option>
       </select></label>
-      <label class="field">用自然语言描述你的需求<textarea id="request" placeholder="例如：我需要一条饮料包装生产线，厂房约 30×16 米，重点是缩短输送距离并保留安全通道。">${esc(state.request)}</textarea></label>
+      <label class="field">描述产品和生产要求<textarea id="request" placeholder="例如：我需要一条饮料包装生产线，厂房约 30×16 米，重点是缩短输送距离并保留安全通道。">${esc(state.request)}</textarea></label>
       <button class="primary" id="analyze">✳ 分析需求</button></section>
-      <section class="panel"><div class="panel-head"><h3>需求分析 Agent</h3><span class="pill">${state.analyzed ? '已分析' : '待分析'}</span></div>
+      <section class="panel"><div class="panel-head"><h3>建议的生产流程</h3><span class="pill">${state.analyzed ? '已分析' : '待分析'}</span></div>
       ${state.analyzed ? `<p class="agent-note">已识别设计对象：<b>${esc(state.product)}</b>。下列工位和需求是基于当前描述的初步推测，请核对后进入下一阶段。</p>
-        <h4>推测工位与设备</h4><div class="station-list">${(state.stations || []).map(station => `<article class="station-item"><b>${station.order}. ${esc(station.machine)}</b><span>${esc(station.process)}</span></article>`).join('')}</div>
-        <h4>工位先后关系</h4><div class="relationship-list">${(state.relationships || []).map((link, index) => `<div class="relationship-item"><b>${esc(link.from)}</b><span>→ ${esc(link.relation)} →</span><b>${esc(link.to)}</b><small>${esc(link.flow)}</small></div>`).join('')}</div>
-        <h4>由描述推测的需求</h4><div class="need-list">${(state.needs || []).map((need, index) =>
+        <h4>建议工位与设备</h4><div class="station-list">${(state.stations || []).map(station => `<article class="station-item"><b>${station.order}. ${esc(station.machine)}</b><span>${esc(station.process)}</span></article>`).join('')}</div>
+        <details class="learn"><summary>查看工位之间如何衔接</summary><div class="relationship-list">${(state.relationships || []).map((link, index) => `<div class="relationship-item"><b>${esc(link.from)}</b><span>→ ${esc(link.relation)} →</span><b>${esc(link.to)}</b><small>${esc(link.flow)}</small></div>`).join('')}</div>
+        </details><details class="learn"><summary>核对设计要求（可选）</summary><p>这里的勾选与重要程度用于记录需求，不会关闭必要检查或调整评分。</p><div class="need-list">${(state.needs || []).map((need, index) =>
           `<label class="need" title="推测依据：${esc(need.reason)}"><input type="checkbox" data-need="${index}" ${need.selected === false ? '' : 'checked'}><span class="badge ${need.level === '必备' ? 'must' : ''}">${need.level}</span>${esc(need.text)}<select data-need-weight="${index}" aria-label="需求权重">${[100,85,75,60,50,25].map(w => `<option ${w === need.weight ? 'selected' : ''}>${w}</option>`).join('')}</select><small>${esc(need.reason)}</small></label>`).join('')}</div>
-        <div class="method-note">需求由产线类型和描述中的目标关键词推测，标出推测依据供用户确认；Kano/ANP 当前为演示分级与权重，不是正式问卷计算。</div>`
-        : '<div class="placeholder">需求草稿已准备好。点击“分析需求”后，Agent 会推测工位、工序衔接关系和设计要求。</div>'}</section></div>
-      <div class="nav-actions"><span>Agent 流程：需求分析 → 工艺与设备匹配 → 布局生成 → 评价优化</span><button class="primary" id="next" ${state.analyzed ? '' : 'disabled'}>确认需求并继续 →</button></div>`;
+        <div class="method-note">按所选场景和关键词整理工艺。第 2 步核对设备与预算，第 3 步检查厂房，第 5 步试算日产量。</div></details>`
+        : '<div class="placeholder">点击左侧的“分析需求”，这里会列出建议工位和设计要求。</div>'}</section></div>
+      <div class="nav-actions"><span>厂房尺寸可在第 3 步复核。</span><button class="primary" id="next" ${state.analyzed ? '' : 'disabled'}>配置生产线 →</button></div>`;
 }

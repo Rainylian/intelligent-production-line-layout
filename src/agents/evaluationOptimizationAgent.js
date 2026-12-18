@@ -1,27 +1,44 @@
-import { esc, sectionTitle } from './shared.js?v=17';
-import { renderLayoutSVG } from './layoutGenerationAgent.js?v=17';
+import {reviewPanel} from './layoutChecks.js';
+import {formulaNote} from './rating.js';
+import {checkLine,processBlocks} from './processRules.js';
+import { esc, sectionTitle } from './shared.js?v=18.76';
+import { preference, recommendation, renderLayoutSVG } from './layoutGenerationAgent.js?v=18.76';
 
 // Agent 4: compare candidate layouts against the current evaluation indicators.
+export function canConfirm(state) {
+  const layout = state.layouts[state.picked];
+  return state.ran && !processBlocks(state).length && layout?.feasible === true && layout.violations?.length === 0
+    && layout.placements?.length > 0 && layout.placements.length === (state.lines?.length ? state.lines.reduce((n,l)=>n+l.machines.length,0) : state.machines.length)
+    && layout.transfers?.length === layout.placements.length + (state.zones?.some(z=>z.type==='出入口')?1:-1)*(state.lines?.length || 1)
+    && layout.transfers.every(t => Number.isFinite(t.distance));
+}
+
 export function renderEvaluationPage(state) {
-  const layouts = state.layouts.length ? state.layouts : [{ name: '尚未生成方案', score: '—', distance: 0, area: 0, feasible: false }];
-  return `${sectionTitle('阶段 6 / 7', '方案评价与筛选', '综合比较候选布局，展示不同目标之间的权衡，而不是只给一个黑箱分数。')}
-    <section class="panel"><div class="panel-head"><h3>评价指标与权重</h3><span class="pill">用户可调整</span></div>
-      <div class="score-grid">${[['物流效率','运输距离越短越好',40],['空间利用','占地更紧凑越好',25],['安全裕度','通道与设备间距',25],['设备成本','设备投入越低越好',10]].map((item, index) =>
-        `<article class="score-card"><b>${item[0]}</b><small>${item[1]}</small><input type="range" min="0" max="100" value="${state.scoreWeights[index]}" data-score="${index}"><strong id="score-${index}">${state.scoreWeights[index]}%</strong></article>`).join('')}</div>
-      <div class="method-note">评分仅按当前几何演示指标归一化；FCM 聚类、Pareto 前沿图为后续扩展项。</div></section>
-    <section class="panel"><h3>方案对比</h3><div class="compare">${layouts.map((layout, index) =>
-      `<button class="compare-card ${state.picked === index ? 'active' : ''}" data-layout="${index}"><b>${layout.name}</b><strong>${layout.score}<small>分</small></strong><span>物流 ${layout.distance.toFixed?.(1) || '—'} m · 占地 ${layout.area.toFixed?.(1) || '—'} m²</span><em>${layout.feasible ? '约束通过' : '查看约束'}</em></button>`).join('')}</div></section>
-    <div class="nav-actions"><button class="soft" id="back">← 上一步</button><button class="primary" id="next" ${state.layouts.length ? '' : 'disabled'}>确认候选方案 →</button></div>`;
+  const selected = state.layouts[state.picked];
+  const advice = state.layouts.some(l => l.feasible)
+    ? '请改选通过检查的方案，或返回上一步查看布局。'
+    : '请返回布局查看检查结果。设备超高时，可在三维预览中核对净高、设备高度和底面离地。';
+  return `${sectionTitle('第 5 步 / 5', '比较与保存方案', '点击方案卡片查看平面图。调整偏好只会更新推荐，不会替你切换方案。')}
+    <section class="panel"><div class="panel-head"><h3>调整偏好</h3><span class="pill">不自动切换方案</span></div>
+      ${preference(state)}
+      <p id="recommend" aria-live="polite">${recommendation(state)}</p>
+      <details><summary>分数怎么算？</summary><p>只有通过二维与三维静态检查的方案才计分。${formulaNote(state)}</p><p>布局范围按平行厂房边界、包住全部设备的最小矩形计算，包含设备之间的空隙。设备购置费按项目预算达标程度计分。调整偏好不会改变当前选中项，请点击卡片选择方案。</p></details></section>
+    <section class="panel" id="decision"></section>
+    ${reviewPanel(selected)}
+    ${canConfirm(state) ? '' : `<section class="warning" role="alert"><b>暂时无法确认 · ${esc(selected?.name || '尚无方案')}</b><ul>${(selected?.violations || []).map(v => '<li>' + esc(v) + '</li>').join('')}</ul>${advice}</section>`}
+    ${canConfirm(state)?renderClosurePage(state):''}
+    <div class="nav-actions"><button class="soft" id="back">← 返回修改布局</button><button class="soft" id="restart">新建设计</button></div>`;
 }
 
 // Agent 4: save the selected solution locally and prepare the design summary.
 export function renderClosurePage(state) {
-  const layout = state.layouts[state.picked];
-  return `${sectionTitle('阶段 7 / 7', '方案确定与知识闭环', '确认最终布局，导出设计摘要，并将本次方案保存为后续可复用的案例。')}
-    <div class="cols"><section class="panel"><h3>最终方案</h3>${layout ? `<div class="final-preview">${renderLayoutSVG(layout, state)}</div><p><b>${layout.name}</b> · 评分 ${layout.score} · ${layout.feasible ? '约束通过' : '存在约束冲突'}</p>` : '尚无方案，请先完成阶段 5。'}
-      <label class="field">方案备注<textarea id="memo" placeholder="记录本方案的设计取舍">${esc(state.memo || '')}</textarea></label>
-      <button class="primary" id="save" ${layout ? '' : 'disabled'}>确认方案并存入案例库</button><button class="soft" id="download">导出设计摘要</button>${state.saved ? '<div class="success">已保存到本地案例库，可在本次浏览器会话中查看。</div>' : ''}</section>
-      <section class="panel"><h3>知识闭环记录</h3><div class="closure-list"><p>✓ 用户需求：${esc(state.request || state.product)}</p><p>✓ 工序链：${state.steps.map(esc).join(' → ')}</p><p>✓ 设备映射与最终布局已关联</p><p>○ 用户确认/修改意见将沉淀为案例标签</p></div>
-      <div class="method-note">案例目前保存在浏览器本地，不会自动上传服务器或 GitHub。</div></section></div>
-      <div class="nav-actions"><button class="soft" id="back">← 上一步</button><button class="soft" id="restart">新建设计</button></div>`;
+  if(!canConfirm(state))return '';
+  const layout=state.layouts[state.picked];
+  return `<section class="panel"><div class="panel-head"><h3>已选 · ${esc(layout.name)}</h3><b class="pill" id="selectedScore">${layout.score} 分</b></div>
+    <div class="fit-map">${renderLayoutSVG(layout,state)}</div>
+    <details class="learn"><summary>查看生产需求和工序</summary><p>${esc(state.request)}</p>${state.lines.map((p,i)=>`<p>${i+1} · ${esc(p.title)}：${p.steps.map(esc).join(' → ')}</p>`).join('')}</details>
+      ${state.lines.map((l,i)=>checkLine(l).rows.map(r=>`<p>第 ${i+1} 条线 · ${esc(r.msg)}</p>`).join("")).join("")}<label class="field">方案备注<textarea id="memo" placeholder="记录本方案的设计取舍">${esc(state.memo || '')}</textarea></label>
+      <p>保存方案会创建历史版本。下载摘要可供阅读，导出项目文件可在其他浏览器继续编辑。</p>
+      <div class="nav-actions"><button class="primary" id="save">保存方案版本</button><button class="primary" id="report">设计报告 / PDF</button><button class="soft" id="download">下载设计摘要（TXT）</button></div>
+      ${state.saved?'<div class="success" id="savedNote">已保存，可在“我的项目”中查看历史版本。</div>':''}</section>`;
 }

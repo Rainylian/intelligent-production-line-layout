@@ -8,7 +8,7 @@ export function transferRoute(start, end, obstacles, length, width, clearance) {
   const xs = coords([start.x, end.x, clearance, length-clearance, ...boxes.flatMap(b => [b.left,b.right])], length);
   const ys = coords([start.y, end.y, clearance, width-clearance, ...boxes.flatMap(b => [b.bottom,b.top])], width);
   const key = (i,j) => j*xs.length+i;
-  const inside = (x,y) => boxes.some(b => x>b.left && x<b.right && y>b.bottom && y<b.top);
+  const inside = (x,y) => boxes.some(b => x>b.left+1e-9 && x<b.right-1e-9 && y>b.bottom+1e-9 && y<b.top-1e-9);
   if (![start,end].every(p => xs.includes(p.x) && ys.includes(p.y) && !inside(p.x,p.y))) return null;
   const first = key(xs.indexOf(start.x),ys.indexOf(start.y));
   const last = key(xs.indexOf(end.x),ys.indexOf(end.y));

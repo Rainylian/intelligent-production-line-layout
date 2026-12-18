@@ -1,0 +1,103 @@
+.studio{--ink:#203441;--stroke:#d6e0df;--teal:#106c61;--grey:#61747c;font-size:14px}
+.studio .top{height:56px;padding:0 18px;gap:14px;display:flex;flex-wrap:nowrap}
+.studio .top>.projectBar{display:flex;align-items:center;gap:8px;flex:1;min-width:0;background:none;border:0;padding:0;margin:0 8px}
+.studio .top #projectTitle{max-width:280px;min-width:90px;width:130px;background:#ffffff12;border:1px solid #ffffff35;color:white;font-size:14px;height:32px}
+.studio .top #syncStatus{color:#b3d4cb;font-size:12px}.studio .top .soft,.studio #help{background:transparent;color:#f0f7f7;border:1px solid #ffffff4d;padding:6px 10px;font-size:13px;min-height:0;height:32px}
+.studio .top-status,.studio .stages .rail-label,.studio .stages em{display:none}
+.studio main{width:100%;max-width:none;padding:0 14px 12px;margin:0}
+.studio .workspace-grid{display:block;margin:0;padding:0}
+.studio .workspace-grid .stages{display:flex;flex-direction:row;align-items:center;gap:5px;position:static;width:auto;padding:6px 14px;background:white;border:none;border-bottom:1px solid var(--stroke);height:52px;min-height:0;box-shadow:none;margin:0 -14px 12px;border-radius:0}
+.studio .stages button.stage{display:flex;gap:7px;align-items:center;flex:none;border:none;box-shadow:none;font-size:13px;color:var(--grey);background:transparent;margin:0;padding:6px 11px;min-width:0;width:auto;min-height:0;height:36px;border-radius:6px}
+.studio .stage i{display:grid;place-items:center;width:20px;height:20px;font-size:11px;color:inherit;border:1px solid #c7d5d3;background:none}
+.studio .stage span{color:inherit;font-size:13px}
+.studio .stages .stage.current,.studio .stages .stage:hover{background:#e0f1ec;color:#07594f}
+.studio .stages .stage.current i{background:var(--teal);color:white}
+.studio .stages .nav-actions{display:flex;margin:0 0 0 auto;padding:0;border:none;gap:8px}
+.studio .stages .nav-actions button,.studio .bench button{min-height:0;font:inherit;font-weight:550;line-height:1.35;cursor:pointer;padding:7px 10px;border-radius:6px}
+.studio .stage-content{padding:0;display:block;min-width:0}
+.studio .beforeGrid{display:grid;grid-template-columns:minmax(315px, .85fr) 1.15fr;gap:16px;align-items:start}
+.studio .beforeMap{padding:20px;border:1px solid var(--stroke);background:white;border-radius:12px}
+.beforeMap svg{width:100%;max-height:38vh;display:block;margin:15px auto;background:#f5f9f8}
+.studio .bench{font-size:13px;display:grid;grid-template-columns:clamp(190px,16vw,255px) minmax(0,1fr) clamp(270px,22vw,346px);grid-template-rows:52px minmax(0,1fr) 52px;gap:1px;background:var(--stroke);height:max(530px,calc(100dvh - 134px));border:1px solid var(--stroke);border-radius:10px;overflow:hidden;color:var(--ink)}
+.bench>*{background:white;min-width:0;min-height:0}
+.bench .barPlan,.benchFoot,.benchHead,.mapTools,.bench #actions,.bench #switcher .layout-tabs{display:flex;align-items:center;gap:8px}
+.bench .barPlan,.benchFoot{grid-column:1/-1;padding:0 14px;gap:16px}
+.bench .barPlan>b{font-size:16px}.bench #actions,.bench #solveSlot{margin-left:auto}
+.bench #switcher .layout-tabs{padding:0;margin:0;gap:3px;flex-wrap:nowrap;background:#f0f4f5;border-radius:7px}
+.bench #switcher button{color:#465863;border:1px solid transparent;background:none;white-space:nowrap}
+.bench #switcher button.active{background:#11685e;color:white}
+.bench button:disabled{opacity:.43;cursor:default}
+.bench .railParts,.bench .railEdit{display:flex;flex-direction:column;overflow:hidden}
+.benchHead{justify-content:space-between;font-size:15px;font-weight:700;min-height:43px;padding:0 14px;border-bottom:1px solid var(--stroke)}
+.benchHead small{font-weight:400;color:var(--grey)}
+.partList,.editFields{overflow:auto;min-height:0;flex:1;scrollbar-width:thin}
+.partList{padding:6px;position:relative}
+.lineCaption{font-size:12px;font-weight:650;overflow-wrap:anywhere;padding:8px;color:var(--teal)}
+.bench .partList button{display:flex;align-items:center;text-align:left;gap:9px;min-height:36px;background:transparent;border:none;width:100%;color:#304655;padding:5px 7px}
+.partList button b{font:600 12px monospace;border-left:3px solid;padding:4px 5px}
+.bench .partList button:hover,.bench .partList button[aria-pressed=true]{color:#075f55;background:#e2f2ed}
+.prefDock{padding:12px;border-top:1px solid var(--stroke)}.bench .method-note{font-size:12px;line-height:1.5;margin:8px 0;background:none;border:0;padding:0;color:var(--grey)}
+.bench #balance{margin:6px 0}.bench #optimize{width:100%;background:#fff;border:1px solid #9fbeb7;color:var(--teal)}
+.planCenter{display:flex;flex-direction:column}
+.mapTools{min-height:43px;flex-wrap:wrap;padding:5px 9px}.mapTools label{margin-left:auto;white-space:nowrap}
+.mapTools span{font-size:12px;color:var(--grey)}.bench .mapTools button{padding:5px 8px}
+.studio .bench .mapFrame{display:flex;flex:1;min-height:0;overflow:hidden;position:relative;background:#eef3f4;padding:12px;height:auto;margin:0;border:0;border-radius:0}
+.bench .mapFrame .drawing-scroll{width:100%;height:100%;max-height:none;background:none;overflow:auto;display:grid;align-items:center}
+.bench .mapFrame.fit-map .drawing-scroll{display:block;overflow:hidden}
+.bench .mapFrame.fit-map svg{width:100%;height:100%;max-height:none}
+.bench .mapFrame svg>rect:first-of-type{fill:url(#metre-grid)}
+.bench .mapFrame svg text{font-size:25px}
+.bench .mapKey .drawing-legend{margin:0;display:flex;align-items:center;flex-wrap:wrap;font-size:12px;padding:6px 10px;gap:7px;max-height:65px;overflow:auto}
+.mapKey .metre-key{display:none}.bench .drawing-legend span:last-child{display:none}
+.bench #mapNumbers .metrics{display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:10px 12px;gap:6px;border-top:1px solid var(--stroke);background:#fafcfc}
+.bench .metrics span{font-size:12px;white-space:nowrap}.bench .metrics b{font-size:15px;display:block;margin-top:3px}
+.bench .ed{background:white;padding:12px;margin:0;font-size:13px;color:#304451}
+.bench .edbar{gap:7px;font-size:13px}.bench .edbar:first-child>b:first-child{display:none}
+.bench .edbar select,.bench .edbar input[type=number]{padding:6px;width:100%;min-width:0;background:#f7faf9}
+.bench #station{display:block;width:100%;font-weight:600}.bench .edbar:nth-child(2)>span:first-child{width:100%}
+.bench .edbar:nth-child(2)>label{width:calc(50% - 4px)}
+.bench #moveTo{background:#126958;color:white}
+.bench .linkbox label{flex:1 1 44%;min-width:75px;line-height:1.9}
+.bench .ed small,.bench .audit small{font-size:12px;line-height:1.6;color:#586c74}
+.bench .audit,.bench .routesBox,.bench #runReport{margin:0 10px 10px;padding:10px;font-size:13px;border:1px solid var(--stroke);border-radius:7px;line-height:1.6}
+.bench #runReport{margin-top:10px;background:#e9f6f1}.bench summary{cursor:pointer}
+.bench .audit-row{display:block;font-size:13px}.bench .gate-report{padding:6px;font-size:13px}
+.benchFoot #recommend{margin:0;font-size:13px}.benchFoot #showChecks.good{color:#0c655b;background:#e2f4ec;border:0}.benchFoot #showChecks.bad{background:#ffe5dc;color:#a23420;border:0}
+.benchFoot #improve{padding:8px 19px}.studio .stage-content>.optimizer{padding:0;margin:0;border:0}
+@media(max-width:1100px){.studio #syncStatus,.studio .mapTools span,.studio .barPlan>b{display:none}.studio .top .projectBar{margin-right:auto;flex:none}.studio .bench{grid-template-columns:175px minmax(0,1fr) 260px}.mapTools label{margin-left:0}.bench .mapKey .drawing-legend{max-height:44px}}
+@media(max-width:900px){
+.studio .top{height:auto;padding:7px 10px;flex-wrap:wrap;gap:6px}.studio .top .projectBar{order:5;flex:1 0 100%;gap:4px;margin:0;flex-wrap:nowrap}.studio .top #projectTitle{width:80px;min-width:50px;max-width:none}.studio .top .soft{font-size:12px;padding:4px 6px}
+.studio #help{margin-left:auto}.studio main{padding:0 6px}.studio .workspace-grid .stages{height:auto;flex-wrap:wrap;margin:0 -6px 6px;padding:5px;gap:4px;overflow:visible}
+.studio .workspace-grid .stages button.stage{padding:3px 6px;height:30px}.studio .stage:not(.current) span{display:none}.studio .stages .nav-actions{gap:4px;flex-wrap:nowrap}.studio .stages .nav-actions button{padding:5px 7px;font-size:12px;white-space:nowrap}
+.studio .beforeGrid{display:block}.studio .bench{display:flex;flex-direction:column;height:auto;overflow:visible}
+.bench .barPlan{order:0;flex-wrap:wrap;padding:6px;gap:6px}.bench .planCenter{order:1}.bench .benchFoot{order:2;padding:8px;flex-wrap:wrap;gap:6px}.bench .railEdit{order:3}.bench .railParts{order:4}
+.bench #switcher{width:100%}.bench #switcher button{flex:1;padding:7px 2px;font-size:12px}
+.bench #actions{margin:0;gap:5px}.bench #actions button{padding:5px 9px}
+.bench .mapTools{padding:6px;gap:5px}.bench .mapTools button{padding:5px;font-size:12px}
+.studio .bench .mapFrame{height:clamp(220px,34dvh,420px);flex:none;padding:4px}
+.bench .mapFrame svg text{font-size:32px}.bench #mapNumbers .metrics{padding:7px;gap:4px}.bench #mapNumbers b{font-size:12px}.bench #mapNumbers span{font-size:11px}
+.bench .railEdit,.bench .railParts,.bench .editFields,.bench .partList{overflow:visible;flex:none}
+.bench #recSlot{order:3;width:100%}.bench #improve{padding:7px 12px}.bench .mapKey .drawing-legend{max-height:45px}
+.bench .partList{display:grid;grid-template-columns:1fr 1fr}.lineCaption{grid-column:1/-1}
+.studio .stage-content{overflow:visible}.studio .bench .panel-head{display:flex}
+}
+@media(max-width:520px){.studio .top>div:nth-child(2) small,.studio .mapTools>b{display:none}.studio .stage.current span{font-size:12px}.studio .workspace-grid .stages{justify-content:center}.studio .stages .nav-actions{margin:auto}.bench #mapNumbers .metrics{grid-template-columns:1fr 1fr 1fr .7fr}}
+.studio .workspace-grid .stages button.stage{flex-direction:row;justify-content:center;white-space:nowrap}
+.studio .workspace-grid .stages button.stage span{line-height:1.2}
+.studio .stages .nav-actions button{font-size:13px;padding:8px 14px}
+.studio .bench .partList button:hover:not([aria-pressed=true]){background:#f0f4f5;color:#34505f}
+.studio .bench .partList button[aria-pressed=true]{box-shadow:inset 3px 0 #117b6a}
+.studio .bench .mapKey span:has(.metre-key){display:none}
+.studio .bench .mapKey .drawing-legend{border-top:1px solid var(--stroke)}
+.studio .bench .mapKey .drawing-legend::after{content:'蓝点进料 · 橙点出料';color:#526872;font-size:12px}
+.studio .bench .railEdit .edbar button{min-height:32px}
+.studio .bench #showChecks{white-space:nowrap}
+.studio .bench .mapFrame svg text{user-select:none}
+.studio .bench #mapNumbers b{font-weight:650}
+@media(max-width:900px){.studio .stages .nav-actions button{font-size:12px;padding:6px 8px}.studio .workspace-grid .stages button.stage{padding:3px 4px}.studio .mapKey .drawing-legend::after{display:none}.studio .top #help{font-size:12px}.studio .top .logo{height:30px;width:30px}}
+
+.studio .top{position:static}
+.studio .workspace-grid .stages{position:sticky;top:0;z-index:6}
+.studio .bench .editFields{scrollbar-gutter:stable}
+.studio .bench .audit,.studio .bench [data-station]{scroll-margin-top:64px}
+@media(max-width:900px){.studio .workspace-grid .stages{position:static}.studio .bench .mapTools{justify-content:space-around}.studio .bench .editFields{scrollbar-gutter:auto}}
