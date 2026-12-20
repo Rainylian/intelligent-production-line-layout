@@ -1,0 +1,13 @@
+{
+  "name": "intelligent-production-line-layout",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node preview.mjs --open"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  }
+}
+
