@@ -245,3 +245,7 @@ export function mountRun(dlg,state,layout,world,invalidate,locate,refresh){
     advance(Math.max(0,Math.min(.2,(t-last)/1000))*Number(speed.value));last=t;invalidate();
   },dispose(){playing=false;play.onclick=step.onclick=reset.onclick=q("stats").onclick=q("minute").onclick=null}};
 }
+
+
+
+

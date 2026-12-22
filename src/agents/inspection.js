@@ -1,4 +1,4 @@
-import {esc} from './shared.js?v=18.76';
+import {esc} from './shared.js?v=18.76-ui.20261219';
 
 export function installation(s,layout){
   const mm=s.installMM||0;

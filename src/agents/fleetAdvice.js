@@ -1,6 +1,6 @@
 import {model} from './operating.js';
 import {clearProjectRuns} from './records.js';
-import {esc} from './shared.js?v=18.76';
+import {esc} from './shared.js?v=18.76-ui.20261219';
 
 export function fleetAdvice(host,s,render){
   const layout=s.layouts[s.picked];
@@ -62,3 +62,4 @@ export function fleetAdvice(host,s,render){
     goal.onchange();
   };
 }
+

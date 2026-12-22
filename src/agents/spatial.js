@@ -1,8 +1,8 @@
 import {clearRuns} from './records.js';
 import {combineChecks} from './layoutChecks.js';
-import {scoreLayouts} from './layoutGenerationAgent.js?v=18.76';
+import {scoreLayouts} from './layoutGenerationAgent.js?v=18.76-ui.20261219';
 import {checkSpace} from './clearance.js';
-import {esc} from './shared.js?v=18.76';
+import {esc} from './shared.js?v=18.76-ui.20261219';
 
 import {types,counts,attachModel} from './modelFields.js';
 import {metals,motions,machineSpec,hallDefaults} from './machineSpec.js';
@@ -95,3 +95,4 @@ export function spatialTools(app,state,save,render){
   });
   b.id='view3d';b.title='打开三维预览查看空间冲突和接驳提示';app.querySelector('#simulate').before(b);
 }
+

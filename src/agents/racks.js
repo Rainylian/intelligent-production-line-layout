@@ -1,4 +1,4 @@
-import {esc} from './shared.js?v=18.76';
+import {esc} from './shared.js?v=18.76-ui.20261219';
 
 // Paired side shelves keep the station origin and main transfer ports fixed.
 export function rackPlan(width,count,depth=0){

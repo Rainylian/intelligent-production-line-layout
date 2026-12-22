@@ -2,7 +2,7 @@ import {installation,checkLabel} from './inspection.js';
 import {showRecords} from './records.js';
 import {validStages} from './ledger.js';
 import {checkSpace} from './clearance.js';
-import {esc} from './shared.js?v=18.76';
+import {esc} from './shared.js?v=18.76-ui.20261219';
 
 // Rebuild the derived checks from the original plan issues, never from a saved score.
 export function combineChecks(state,layout){
@@ -45,3 +45,4 @@ export function reviewPanel(l){
     ${!l.feasible?'<p>当前方案仅保留为草稿，不参与评分和推荐。可返回布局修改，或导出项目继续编辑。</p>':''}
     </section>`;
 }
+

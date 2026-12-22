@@ -1,5 +1,5 @@
 import {inspectSpace} from './audit.js';
-import {esc} from './shared.js?v=18.76';
+import {esc} from './shared.js?v=18.76-ui.20261219';
 
 const kindsRel={row:'水平对齐',col:'垂直对齐',left:'左边对齐',right:'右边对齐',top:'上边对齐',bottom:'下边对齐',dx:'固定水平偏移',dy:'固定垂直偏移',offset:'固定相对坐标',gx:'水平净距',gy:'垂直净距',ex:'水平等净距',ey:'垂直等净距',mid:'固定中点',rigid:'刚性组合'};
 export const relationsOf=ps=>ps[0]?.relations||[];

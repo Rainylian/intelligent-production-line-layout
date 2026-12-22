@@ -8,7 +8,7 @@ import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {buildScene} from './scene.js';
 import {editSpec,hallDefaults} from './spatial.js';
-import {esc} from './shared.js?v=18.76';
+import {esc} from './shared.js?v=18.76-ui.20261219';
 
 export function openFactory(app,state,save,render){
   const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
@@ -203,3 +203,7 @@ export function openFactory(app,state,save,render){
     if(v.key==='Home'||v.key.toLowerCase()==='f'){v.preventDefault();go('等轴测',v.key!=='Home')}
   };
 }
+
+
+
+

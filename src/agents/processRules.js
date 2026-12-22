@@ -1,4 +1,4 @@
-import {equipmentFor,esc} from './shared.js?v=18.76';
+import {equipmentFor,esc} from './shared.js?v=18.76-ui.20261219';
 
 // Named operations belong to the course templates. Unknown operations need a human review.
 const operationKey=value=>value.normalize('NFKC').replace(/\s/g,'').toLowerCase();
@@ -72,3 +72,4 @@ export function processPanel(lines,active){
     <details><summary>查看本线的检查依据</summary><p>${current.generic?'通用自定义线没有预设必需顺序，请自行核对工艺完整性。':'本课程示例要求依次包含 '+current.required.map(esc).join(' → ')}。设备用途按示例库核对。人工确认只记录你的判断，不代表系统已验证该能力。改变工序或设备后请重新核对。</p></details>
     ${total?'<p>请处理所有产线的问题后继续。可先下载工序草稿留档。</p><button class="soft" id="processDraft">下载工序草稿（JSON）</button>':''}</section>`;
 }
+

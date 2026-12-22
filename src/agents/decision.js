@@ -4,7 +4,7 @@ import {diagnose} from './diagnose.js';
 import {fleetAdvice} from './fleetAdvice.js';
 import {operatingPanel,explanation} from './operating.js';
 import {reviewCount} from './layoutChecks.js';
-import {esc} from './shared.js?v=18.76';
+import {esc} from './shared.js?v=18.76-ui.20261219';
 import {rating} from './rating.js';
 
 const measures=[['distance','搬运距离','m'],['envelope','布局范围','m²']];
@@ -103,3 +103,8 @@ export function showDecision(app,s,render,save){
     app.querySelector('[data-layout="'+i+'"]').focus({preventScroll:true});
   });
 }
+
+
+
+
+

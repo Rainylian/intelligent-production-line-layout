@@ -1,5 +1,5 @@
 import {attachBranches} from './branches.js';
-import {transferRoute} from './materialRouting.js?v=18.76';
+import {transferRoute} from './materialRouting.js?v=18.76-ui.20261219';
 
 const sideNames=['右','下','左','上'];
 const modes={belt:'传送带',arm:'机械臂',cart:'转运车'};
@@ -70,3 +70,5 @@ export function linkMarkers(p,x,y){
 export function linkText(layout){
   return layout.transfers.filter(t=>t.from!=null).map(t=>'工位 '+(t.from+1)+' → '+(t.to+1)+' · '+modes[t.kind]+' · '+t.ports+' · '+(t.distance==null?'未接通':t.distance.toFixed(4)+' m')+(t.kind==='belt'?' · 允许偏差 '+layout.placements[t.from].tolerance+' m':'')).join('\n');
 }
+
+

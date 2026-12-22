@@ -3,7 +3,7 @@ import {planDedicated,reserveDedicated,dedicatedReport,waitLabel} from './dedica
 import {ledger,balancePanel} from './ledger.js';
 import {coordinate,fleetReport} from './dispatch.js';
 import {freightErrors,freightPanel,sampleZones,viaStore,segments,vehiclePose,cargoText} from './freight.js';
-import {esc} from './shared.js?v=18.76';
+import {esc} from './shared.js?v=18.76-ui.20261219';
 const fields=[
   ['belt','传送带速度','米/秒',1],['arm','机械臂平均速度','米/秒',.8],['cart','转运车速度','米/秒',.6],
   ['load','装车时间','秒/件',1],['unload','卸车时间','秒/件',1],

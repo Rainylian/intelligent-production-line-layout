@@ -1,5 +1,5 @@
 import {checkLabel} from './inspection.js';
-import {esc} from './shared.js?v=18.76';
+import {esc} from './shared.js?v=18.76-ui.20261219';
 import {boxOf,hits} from './site.js';
 const metres=v=>Number(v.toFixed(5))+' m';
 export function inspectSpace(s,ps){
@@ -46,3 +46,4 @@ export function issuePanel(layout){
   return `<div id="live-space" hidden></div><details class="audit" ${errors?'open':''}><summary>设计检查　${esc(checkLabel(layout))} · 复核 ${issues.filter(v=>v.level==='warn').length} 项 · 建议 ${issues.filter(v=>v.level==='tip').length} 项</summary>
   <p>${esc(layout.installationLabel)}</p><div class="audit-list">${rows}</div><small>仅红色问题阻止确认。设备间距按水平、竖直两轴边缘净距的较大值检查。墙距仅供复核，绕行建议以直线距离的 1.5 倍为演示阈值。移动后请再次检查。</small></details>`;
 }
+

@@ -28,3 +28,4 @@ export function comparisonMarkup(r){
     ${b.a>a.a+1e-7?'<p class="trade">注意：布局范围增加了 '+value(b.a-a.a,' m²')+'。</p>':''}
     <div class="edbar"><button id="keepOriginal" class="soft" autofocus>保留原方案</button><button id="acceptPlan" class="primary">采用建议方案</button></div>`;
 }
+

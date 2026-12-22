@@ -2,11 +2,11 @@ import {groupItem,capacityRows,deviceCount} from './capacity.js';
 import {snapView,snapTools} from './snap.js';
 import {coordinateEntry} from './coordinates.js';
 import {machineView} from './machineView.js';
-import {esc} from './shared.js?v=18.76';
+import {esc} from './shared.js?v=18.76-ui.20261219';
 import {facilityLayer,zoneKey} from './site.js';
 import {inspectSpace} from './audit.js';
 import {chooseLinks} from './links.js';
-import {generateLayouts,evaluatePositions,scoreLayouts} from './layoutGenerationAgent.js?v=18.76';
+import {generateLayouts,evaluatePositions,scoreLayouts} from './layoutGenerationAgent.js?v=18.76-ui.20261219';
 
 export const freeTitle='自由布局';
 export function freeSignature(s){
@@ -127,3 +127,9 @@ export function freeTools(app,s,render,save){
     draw();dlg.showModal();
   };
 }
+
+
+
+
+
+

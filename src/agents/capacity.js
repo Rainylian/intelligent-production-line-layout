@@ -1,6 +1,6 @@
 import {clearProjectRuns} from './records.js';
 import {rackPlan,rackControls} from './racks.js';
-import {esc} from './shared.js?v=18.76';
+import {esc} from './shared.js?v=18.76-ui.20261219';
 
 export function readCapacity(data){
   if(data==null)return undefined;
@@ -140,3 +140,8 @@ export function capacityTools(app,s,save,render){
   show();
   return show;
 }
+
+
+
+
+

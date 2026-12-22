@@ -66,3 +66,4 @@ export function cargoText(l){
   const r=l.run;
   return '原料库存 '+r.raw.queues[l.legs[0].idx].items.length+'/'+l.legs[0].cap+' · 成品库存 '+r.raw.queues[l.legs[2].idx].items.length+'/'+l.legs[2].cap+' · 已出厂 '+r.raw.made+' 件';
 }
+

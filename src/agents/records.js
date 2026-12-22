@@ -1,4 +1,4 @@
-import {esc} from './shared.js?v=18.76';
+import {esc} from './shared.js?v=18.76-ui.20261219';
 import {savedLedger} from './ledger.js';
 
 export function clearRuns(layout){
@@ -33,3 +33,4 @@ export function showRecords(l){
   const advice=entries.length===2&&Math.abs(entries[0][0].seconds-entries[1][0].seconds)>.001?'<p>两次运行时长不同，请按相同时长比较完工件数。</p>':'';
   return advice+entries.sort(([a],[b])=>(b.recorded||0)-(a.recorded||0)).map(pair=>showRun(...pair)).join('');
 }
+

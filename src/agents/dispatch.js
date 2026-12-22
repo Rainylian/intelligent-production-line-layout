@@ -1,4 +1,4 @@
-import {transferRoute} from './materialRouting.js?v=18.76';
+import {transferRoute} from './materialRouting.js?v=18.76-ui.20261219';
 
 // Axis-aligned centreline segments. Reserve the entire trip, including empty repositioning.
 export function spans(path){
@@ -120,3 +120,5 @@ export function fleetReport(lines){
   ${tasks.map(t=>`<tr><td>${t.k+1} 线 · ${t.leg.label}</td><td>${t.leg.job?t.leg.job.vehicle.id+' 号车':t.reason||'等待供料或空位'}</td><td>${seconds(t.wait+(t.since==null?0:time-t.since))}</td><td>${t.holds}</td></tr>`).join('')}</tbody></table></div>
   <p>空车不可达时请检查跨区通道。理论上限未扣除候车和空驶时间，实际出厂量以仿真为准。</p></section>`;
 }
+
+

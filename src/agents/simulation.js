@@ -1,7 +1,7 @@
 import {recordRun} from './records.js';
 import {freightErrors,freightPanel,sampleZones,viaStore,segments,vehiclePose,cargoText} from './freight.js';
 import {snapshot,resetRuns,loadsAt,queueLabel} from './throughput.js';
-import {esc} from './shared.js?v=18.76';
+import {esc} from './shared.js?v=18.76-ui.20261219';
 import {capacityRows,exampleSeconds} from './capacity.js';
 
 import {flowRun,transportSettings,routeTiming,transportPose,speedLabel,openEfficiency} from './throughput.js';

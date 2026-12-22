@@ -112,3 +112,4 @@ export function factoryUI(dlg,{pause,resize,fit,dragging}){
   };
   dlg.addEventListener('close',()=>{observer.disconnect();onSize.disconnect()},{once:true});
 }
+

@@ -232,3 +232,4 @@ export function buildMachine(parent,item,s,w,d){
   group.position.set(-center.x,-center.y,-bounds.min.z).multiply(group.scale);
   group.name=item.name||kind;parent.add(group);
 }
+

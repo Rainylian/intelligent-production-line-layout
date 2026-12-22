@@ -1,5 +1,5 @@
 import {groupItem,capacityRows,deviceCount} from './capacity.js';
-import {esc} from './shared.js?v=18.76';
+import {esc} from './shared.js?v=18.76-ui.20261219';
 export const mixTitle='分线布局';
 const kindNames=['直线型','U 型','并行型'];
 const metres15=v=>Number(v.toFixed(2));
@@ -96,3 +96,4 @@ export function mixedControls(app,s,render,generate,score){
     read();dlg.showModal();
   };
 }
+

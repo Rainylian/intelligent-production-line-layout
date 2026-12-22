@@ -1,6 +1,6 @@
 import {freightErrors,freightPanel,sampleZones,viaStore,segments,vehiclePose,cargoText} from './freight.js';
 import {availableSides} from './links.js';
-import {transferRoute} from './materialRouting.js?v=18.76';
+import {transferRoute} from './materialRouting.js?v=18.76-ui.20261219';
 
 export function doorName(z){
   return z.type!=='出入口'?z.type:({in:'原料入口',out:'成品出口',both:'共用门'}[z.role||'both']);

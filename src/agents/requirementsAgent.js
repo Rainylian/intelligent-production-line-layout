@@ -1,4 +1,4 @@
-import { equipmentFor, esc, sectionTitle } from './shared.js?v=18.76';
+import { equipmentFor, esc, sectionTitle } from './shared.js?v=18.76-ui.20261219';
 
 
 // Agent 1: turn the user's natural-language production request into a draft workflow.
@@ -75,3 +75,4 @@ export function renderRequirementsPage(state) {
         : '<div class="placeholder">点击左侧的“分析需求”，这里会列出建议工位和设计要求。</div>'}</section></div>
       <div class="nav-actions"><span>厂房尺寸可在第 3 步复核。</span><button class="primary" id="next" ${state.analyzed ? '' : 'disabled'}>配置生产线 →</button></div>`;
 }
+

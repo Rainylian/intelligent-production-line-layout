@@ -1,5 +1,5 @@
 import {model} from './operating.js';
-import {esc} from './shared.js?v=18.76';
+import {esc} from './shared.js?v=18.76-ui.20261219';
 import {transportSettings} from './throughput.js';
 
 const pct=t=>(t/36).toFixed(1)+'%';
@@ -73,3 +73,4 @@ export function diagnose(host,s,valid){
     ${rows.map(r=>`<tr><td>${esc(r.name)}</td>${r.m?`<td>${r.m.output} 件</td><td>${signed(r.gain)} 件</td><td>${r.m.perLine.join(' / ')}</td>`:`<td colspan="3">未完成 · ${esc(r.error)}</td>`}</tr>`).join('')}</tbody></table></div>`;
   };
 }
+

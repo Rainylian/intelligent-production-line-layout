@@ -1,6 +1,6 @@
 import {machineSpec,validateSpec} from './spatial.js';
 import {attachModel} from './modelFields.js';
-import {esc} from './shared.js?v=18.76';
+import {esc} from './shared.js?v=18.76-ui.20261219';
 const inventoryKey='lineflow.equipment.1';
 export function parseDevice(item){
   const {id,name,step,w,h,c,cycle,cost}=item;
@@ -65,3 +65,7 @@ export function deviceTools(app,s,changed){
   }
   btn.onclick=()=>open();
 }
+
+
+
+

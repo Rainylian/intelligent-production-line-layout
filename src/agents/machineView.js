@@ -79,3 +79,4 @@ export function mapNavigation(map,e){
     map.onlostpointercapture=()=>{map.onpointermove=null};
   };
 }
+

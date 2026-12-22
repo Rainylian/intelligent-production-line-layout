@@ -1,6 +1,6 @@
 import {groupItem,capacityRows,deviceCount} from './capacity.js';
 import {checkLine} from './processRules.js';
-import { esc, sectionTitle } from './shared.js?v=18.76';
+import { esc, sectionTitle } from './shared.js?v=18.76-ui.20261219';
 
 export function renderEquipmentPage(state,manager="",blocked=false) {
   const flags=checkLine(state).blocking;
@@ -17,3 +17,4 @@ export function renderEquipmentPage(state,manager="",blocked=false) {
     <details class="learn"><summary>查看这条线的设计要求</summary><p>${esc(state.request)}</p><ul>${state.needs.filter(n=>n.selected!==false).map(n=>`<li>${esc(n.text)}</li>`).join('')}</ul></details>
     <div class="nav-actions"><button class="soft" id="back">← 上一步</button><button class="primary" id="confirm-equip" ${blocked?"disabled":""}>设置厂房 →</button></div>`;
 }
+

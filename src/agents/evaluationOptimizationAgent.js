@@ -1,8 +1,8 @@
 import {reviewPanel} from './layoutChecks.js';
 import {formulaNote} from './rating.js';
 import {checkLine,processBlocks} from './processRules.js';
-import { esc, sectionTitle } from './shared.js?v=18.76';
-import { preference, recommendation, renderLayoutSVG } from './layoutGenerationAgent.js?v=18.76';
+import { esc, sectionTitle } from './shared.js?v=18.76-ui.20261219';
+import { preference, recommendation, renderLayoutSVG } from './layoutGenerationAgent.js?v=18.76-ui.20261219';
 
 // Agent 4: compare candidate layouts against the current evaluation indicators.
 export function canConfirm(state) {
@@ -42,3 +42,6 @@ export function renderClosurePage(state) {
       <div class="nav-actions"><button class="primary" id="save">保存方案版本</button><button class="primary" id="report">设计报告 / PDF</button><button class="soft" id="download">下载设计摘要（TXT）</button></div>
       ${state.saved?'<div class="success" id="savedNote">已保存，可在“我的项目”中查看历史版本。</div>':''}</section>`;
 }
+
+
+

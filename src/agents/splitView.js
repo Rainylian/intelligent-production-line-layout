@@ -1,6 +1,6 @@
 import {freightErrors,freightPanel,sampleZones,viaStore,segments,vehiclePose,cargoText} from './freight.js';
 import {branchSVG} from './branches.js';
-import {esc} from './shared.js?v=18.76';
+import {esc} from './shared.js?v=18.76-ui.20261219';
 import {facilityLayer} from './site.js';
 import {relationsOf} from './relations.js';
 
@@ -156,3 +156,4 @@ export function splitView(dlg,state,context,refit){
   }
   return {paint,svg,point,enableBox};
 }
+

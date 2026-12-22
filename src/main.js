@@ -21,13 +21,13 @@ import {checkLine,processPanel,processBlocks,applyCorrection} from './agents/pro
 import {optimizationSummary} from './agents/optimizer.js';
 import {bindEditor} from './agents/editor.js';
 import {bindSite,siteErrors} from './agents/site.js';
-import { esc, stages } from './agents/shared.js?v=18.76';
-import { analyzeDemand, renderRequirementsPage, suggestedRequest } from './agents/requirementsAgent.js?v=18.76';
-import { renderEquipmentPage } from './agents/processEquipmentAgent.js?v=18.76';
+import { esc, stages } from './agents/shared.js?v=18.76-ui.20261219';
+import { analyzeDemand, renderRequirementsPage, suggestedRequest } from './agents/requirementsAgent.js?v=18.76-ui.20261219';
+import { renderEquipmentPage } from './agents/processEquipmentAgent.js?v=18.76-ui.20261219';
 import {
   scoreLayouts, recommendation, generateLayouts, getKnowledge, renderConstraintsPage, renderKnowledgePage, renderOptimizationPage
-} from './agents/layoutGenerationAgent.js?v=18.76';
-import { canConfirm, renderClosurePage, renderEvaluationPage } from './agents/evaluationOptimizationAgent.js?v=18.76';
+} from './agents/layoutGenerationAgent.js?v=18.76-ui.20261219';
+import { canConfirm, renderClosurePage, renderEvaluationPage } from './agents/evaluationOptimizationAgent.js?v=18.76-ui.20261219';
 
 // Part 1 of 5: team lead's application shell, shared state, and Agent orchestration.
 const app = document.querySelector('#app');
@@ -321,3 +321,12 @@ const library=createLibrary(app,structuredClone(state),()=>state,next=>{
   state=next;lastPage=-1;render();
 });
 library.start();
+
+
+
+
+
+
+
+
+

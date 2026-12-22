@@ -1,5 +1,5 @@
 import {inspectionHTML,checkLabel} from './inspection.js';
-import {esc} from './shared.js?v=18.76';
+import {esc} from './shared.js?v=18.76-ui.20261219';
 import {decisionData} from './decision.js';
 import {capacityRows,capacitySummary} from './capacity.js';
 import {priceList,investmentStatus,subtotal} from './investment.js';

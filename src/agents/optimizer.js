@@ -1,8 +1,8 @@
 import {assess,context} from './operating.js';
 import {linkedMove} from './relations.js';
 import {rating} from './rating.js';
-import {evaluatePositions} from './layoutGenerationAgent.js?v=18.76';
-import {esc} from './shared.js?v=18.76';
+import {evaluatePositions} from './layoutGenerationAgent.js?v=18.76-ui.20261219';
+import {esc} from './shared.js?v=18.76-ui.20261219';
 
 // Keep the reference fixed for an entire run. Re-ranking the three cards happens after acceptance.
 export async function improve(s,initial,progress=()=>true){
@@ -99,3 +99,5 @@ export function optimizerPanel(l){
   <small>${parts[5]}</small>${r.log.length?`<details><summary>查看搜索过程</summary><ol>${r.log.map(v=>`<li>${esc(v.action)} · 剩余 ${v.errors} 项冲突 · ${v.d==null?'路线不通':v.d.toFixed(2)+' m'} · ${v.a.toFixed(2)} m²</li>`).join('')}</ol></details>`:''}</div>`:''}
   <dialog id="planPreview" aria-label="比较优化结果"></dialog><dialog id="searchDialog"><h3>正在检查布局</h3><p id="searchProgress"></p><button class="soft" id="stopSearch">停止并保留原方案</button></dialog></section>`;
 }
+
+

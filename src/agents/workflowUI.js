@@ -65,3 +65,5 @@ export function workflowUI(app,s){
   };
   button.onclick=()=>{simple=!simple;apply();try{sessionStorage.setItem('lineflow.simple',String(simple))}catch{}};apply();
 }
+
+

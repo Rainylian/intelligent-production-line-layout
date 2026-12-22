@@ -7,11 +7,11 @@ import {readBudget,readPrices} from './investment.js';
 import {readCapacity} from './capacity.js';
 import {parseDevice} from './deviceLibrary.js';
 import {freeTitle,freeSignature} from './freeLayout.js';
-import {esc} from './shared.js?v=18.76';
-import {analyzeDemand} from './requirementsAgent.js?v=18.76';
+import {esc} from './shared.js?v=18.76-ui.20261219';
+import {analyzeDemand} from './requirementsAgent.js?v=18.76-ui.20261219';
 import {processBlocks} from './processRules.js';
 import {siteErrors} from './site.js';
-import {generateLayouts,evaluatePositions,scoreLayouts} from './layoutGenerationAgent.js?v=18.76';
+import {generateLayouts,evaluatePositions,scoreLayouts} from './layoutGenerationAgent.js?v=18.76-ui.20261219';
 
 const projectFormat='lineflow-1',projectPrefix='lineflow.project.',lastProject='lineflow.latest';
 function projectData(s){
@@ -103,38 +103,6 @@ function restoreProject(d,blank){
   s.stage=Math.min(max,s.stage);
   s.unlocked=Math.max(s.stage,Math.min(max,[0,1,2,4,5].includes(d.unlocked)?d.unlocked:0));
   return s;
-}
-
-// V17 stored just one selected layout, without the site parameters or product.
-function recoverV17(raw,blank){
-  const {request,steps,layout,memo}=JSON.parse(raw);
-  const ps=layout?.placements;
-  projectCheck(typeof request==='string'&&typeof memo==='string'&&Array.isArray(steps)&&
-    steps.length>0&&steps.length<=100&&steps.every(t=>typeof t==='string')&&
-    Array.isArray(ps)&&ps.length===steps.length&&ps.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)));
-  const product=['饮料包装生产线','机械零件加工线','电子产品装配线','陶瓷餐盘生产线','自定义生产线'].find(type=>{
-    const {equipment}=analyzeDemand(type,request);
-    return ps.every(p=>equipment.some(m=>m.id===p.id&&m.name===p.name));
-  });
-  projectCheck(product);
-  const line={...analyzeDemand(product,request),title:product,steps,machines:ps.map(p=>p.id)};
-  const state={...structuredClone(blank),...line,lines:[line],analyzed:true,stage:1,unlocked:1,memo};
-  const warning='V17 未保存厂房参数，暂用 30×16 米、间距 1 米、通道 1.5 米，请复核。';
-  if(processBlocks(state).length){
-    state.free={signature:freeSignature(state),points:ps.map(({x,y})=>({x,y}))};
-  }else{
-    state.layouts=generateLayouts(state);
-    state.picked=state.layouts.findIndex(l=>l.name===layout.name);
-    projectCheck(state.picked>=0);
-    const target=state.layouts[state.picked];
-    target.placements=target.placements.map((p,i)=>({...p,x:ps[i].x,y:ps[i].y}));
-    state.stage=state.unlocked=4;
-    state.ran=true;
-  }
-  const restored=restoreProject(projectData(state),blank);
-  const note=restored.ran?warning:'请先核对旧工序，原坐标保存在“继续空白设计”中。'+warning;
-  restored.memo=[memo,note].filter(Boolean).join('\n');
-  return {data:projectData(restored),note};
 }
 
 export function projectBar(){
@@ -244,23 +212,16 @@ export function createLibrary(app,blank,get,show){
       const p=read(localStorage.getItem(lastProject));
       if(p){initial=restoreProject(p.data,blank);current=p;notice='已恢复上次设计'}
     }catch{notice='上次设计未能恢复，可在我的项目中重新打开'}
-    try{
-      const raw=localStorage.getItem('lineflow-case'),id='legacy-v17';
-      if(raw&&!localStorage.getItem('lineflow.migrated.v17')&&!read(id)){
-        const {data,note}=recoverV17(raw,blank);
-        const record={id,name:'V17 迁移草稿（请复核厂房）',data,time:Date.now(),versions:[]};
-        localStorage.setItem(projectPrefix+id,JSON.stringify(record));
-        if(initial===blank&&!localStorage.getItem(lastProject)){
-          initial=restoreProject(data,blank);current=record;
-          localStorage.setItem(lastProject,id);
-        }
-        localStorage.setItem('lineflow.migrated.v17','1');
-        notice='V17 草稿已加入我的项目。'+note;
-      }
-    }catch{notice='未能迁移 V17 案例，原始数据仍保留，请检查格式或存储空间。'}
     ready=true;show(initial===blank?structuredClone(blank):initial);
     app.addEventListener('input',ev=>{if(!ev.target.closest('dialog')&&ev.target.id!=='projectTitle')schedule()});
     window.addEventListener('pagehide',()=>{if(timer)save()});
   }
   return {start,bind,save,create};
 }
+
+
+
+
+
+
+

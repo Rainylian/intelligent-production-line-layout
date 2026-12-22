@@ -1,7 +1,7 @@
 import {reviewCount} from './layoutChecks.js';
 import {bindSimulation} from './simulation.js';
 import {mapNavigation} from './machineView.js';
-import {esc} from './shared.js?v=18.76';
+import {esc} from './shared.js?v=18.76-ui.20261219';
 import {facilityLayer} from './site.js';
 
 export function arrangeStudio(app,s,save,render){
@@ -71,3 +71,7 @@ export function arrangeStudio(app,s,save,render){
   area.querySelector('#showChecks').onclick=()=>{audit.open=true;audit.scrollIntoView({block:'nearest'})};
   area.querySelectorAll('.mapTools button,#actions button').forEach(b=>b.classList.add('soft'));
 }
+
+
+
+

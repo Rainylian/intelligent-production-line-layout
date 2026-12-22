@@ -1,5 +1,5 @@
 import {spans,conflict} from './dispatch.js';
-import {esc} from './shared.js?v=18.76';
+import {esc} from './shared.js?v=18.76-ui.20261219';
 
 // Only contested routes need admission control. A gate is a single resource
 // even when two lines approach different sides of the same corner opening.
@@ -102,3 +102,4 @@ export function dedicatedReport(lines){
     ${tasks.map(t=>`<tr class="${t.blocker?'effSlow':''}"><td>${t.k+1} 线 · ${esc(t.label)}</td><td>${status(t)}</td><td>${t.starts}</td><td>${stops(t)}</td><td>${elapsed(t).toFixed(2)}</td></tr>`).join('')}
     </tbody></table></div><p>0.8 米为教学示例。理论周期不含排队时间，实际产量请查看仿真结果。</p></section>`;
 }
+

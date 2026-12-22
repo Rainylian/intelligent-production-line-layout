@@ -29,3 +29,4 @@ self.onmessage=({data:{s,layouts,hours}})=>{
     }
   }
 };
+

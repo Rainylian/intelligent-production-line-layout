@@ -2,7 +2,7 @@ import {selection3D} from './selection3d.js';
 import * as T from 'three';
 import {snapTools,dragPoint} from './snap.js';
 import {linkedMove,newOverlap,verifyRules,relationsOf,describeRel} from './relations.js';
-import {evaluatePositions,scoreLayouts} from './layoutGenerationAgent.js?v=18.76';
+import {evaluatePositions,scoreLayouts} from './layoutGenerationAgent.js?v=18.76-ui.20261219';
 
 export const editBar=`<section class="layout3" hidden>
   <div class="tools3"><strong id="active3"></strong>
@@ -213,3 +213,5 @@ export function editor3D({dlg,canvas,split,state:s,save,hit,select,context,rebui
     if(active&&e.selection.length&&!e.selection.includes(i)){e.selection=[];changed=true}
   },get changed(){return changed}};
 }
+
+

@@ -1,5 +1,5 @@
 import {groupItem,capacityRows,deviceCount} from './capacity.js';
-import {esc} from './shared.js?v=18.76';
+import {esc} from './shared.js?v=18.76-ui.20261219';
 
 const investmentRule='按配置台数计费，同线同型号合并数量。仅计设备购置费，不含安装、搬运设施和运营支出。各布局共用设备清单，不重复计费。';
 const yuan=n=>'¥'+(n/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -101,3 +101,5 @@ export function investmentTools(app,s,save,render){
   }
   show();
 }
+
+

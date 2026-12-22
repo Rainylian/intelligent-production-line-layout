@@ -2,7 +2,7 @@ import {simulationLines} from './simulation.js';
 import {resetRuns,lineStats} from './throughput.js';
 import {priceList,subtotal} from './investment.js';
 import {ledger} from './ledger.js';
-import {esc} from './shared.js?v=18.76';
+import {esc} from './shared.js?v=18.76-ui.20261219';
 
 const cache=new WeakMap(),hour=3600;
 const pct=x=>(x*100).toFixed(1)+'%';
@@ -119,3 +119,7 @@ export function operatingPanel(valid,s){
   <p>${esc(a.note)}。各布局共用设备清单。${a.perLine.length>1?'各线'+(s.freight?'出厂':'完工')+'量依次为 '+a.perLine.join('、')+' 件。':''}</p>
   <details class="learn"><summary>综合评分怎么算？</summary><p>每条线的实际产出除以该线瓶颈工序的理论小时产量，再对各线取平均。设备利用率按所有设备的加工时间占比计算。搬运效率看载货时间占比，空驶、返程、等待和阻塞都会拉低效率。</p><p>偏好滑块分配搬运距离和布局紧凑两项的分值。周边留空衡量设备与墙壁、设施的距离达到设定间距的程度。</p><p>报价和预算齐全时，设备总价在预算内得满分，超出时按预算除以总价折算。费用不含运输车辆。缺少报价或预算时，其余各项按比例折算到 100 分。总分按未取整的分项计算。</p></details><p>从空线开始计算，未运行三维动态干涉检查。这里的模拟结果不会覆盖手动仿真记录。</p></section>`;
 }
+
+
+
+

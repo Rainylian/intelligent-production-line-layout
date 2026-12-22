@@ -36,3 +36,4 @@ export function transferRoute(start, end, obstacles, length, width, clearance) {
   }
   return null;
 }
+

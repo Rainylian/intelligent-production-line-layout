@@ -1,5 +1,5 @@
-import {esc} from './shared.js?v=18.76';
-import {analyzeDemand} from './requirementsAgent.js?v=18.76';
+import {esc} from './shared.js?v=18.76-ui.20261219';
+import {analyzeDemand} from './requirementsAgent.js?v=18.76-ui.20261219';
 
 export function guideSteps(app,s){
   const q=x=>app.querySelector(x),nav=q('.stages');
@@ -72,3 +72,4 @@ export function guideSteps(app,s){
     else jump('查看未通过原因','.warning');
   }
 }
+

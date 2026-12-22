@@ -1,4 +1,4 @@
-import {esc} from './shared.js?v=18.76';
+import {esc} from './shared.js?v=18.76-ui.20261219';
 import {capacityRows,exampleSeconds} from './capacity.js';
 import {priceList,investmentStatus,subtotal} from './investment.js';
 import {clearProjectRuns} from './records.js';
@@ -117,3 +117,5 @@ export function dailyPanel(host,s,valid,save,render){
     }catch(err){fail(err.message)}
   };
 }
+
+

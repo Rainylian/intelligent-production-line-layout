@@ -12,7 +12,7 @@ import {inspectSpace,issuePanel} from './audit.js';
 import {editorPanel} from './editor.js';
 import {fitSite,siteErrors,sitePanel,facilityLayer,zoneKey,blockedSpan} from './site.js';
 import {chooseLinks,connectPair,linkMarkers} from './links.js';
-import { esc, sectionTitle } from './shared.js?v=18.76';
+import { esc, sectionTitle } from './shared.js?v=18.76-ui.20261219';
 
 // Agent 3A: define facility bounds and display the current engineering constraints.
 export function renderConstraintsPage(state) {
@@ -251,3 +251,4 @@ export function evaluatePositions(state,name,placements,automatic=false){
     });
     return combineChecks(state,{ name, plan:plan?.error?null:plan, basis:ratingBasis(state), issues, summary, placements, transfers, distance, area, envelope, feasible: violations.length === 0, violations });
 }
+
