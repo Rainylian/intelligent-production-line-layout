@@ -10,7 +10,7 @@ export function reportPage(s,title,svg){
   const l=s.layouts[s.picked],decision=decisionData(s),prices=priceList(s),cost=investmentStatus(prices,s.budget);
   const fmt=n=>Number(n.toFixed(4)),money=n=>n==null?'待报价':'¥'+(n/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
   const table=(head,rows)=>'<table><thead><tr>'+head.map(t=>'<th>'+esc(String(t))+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(cell=>'<td>'+esc(String(cell))+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
-  const chapter=(no,label)=>`<header><b>产线智设　/　${no}</b><span>${esc(title)}</span></header><h1>${label}</h1>`;
+  const chapter=(no,label)=>`<header><b>LineForge 智造经纬　/　${no}</b><span>${esc(title)}</span></header><h1>${label}</h1>`;
   const box=t=>'<div class="box">'+esc(t)+'</div>';
   const time=s.lines.flatMap(capacityRows);
   const links=relationsOf(l.placements);
@@ -19,7 +19,7 @@ export function reportPage(s,title,svg){
   ${box((s.budget==null?'未设全厂预算':'全厂预算 '+money(s.budget))+' · '+cost.title)}
   ${table(['产线','设备数量','购置费'],prices.map(v=>[v.name,v.items.reduce((n,t)=>n+t.qty,0),subtotal(v.items).text]))}
   <small>仅统计购置费。标有示例的价格、节拍仅供演示，缺失报价不按零元处理。</small>`;
-  return `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>${esc(title)} · 生产线布局设计报告</title><style>
+  return `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>LineForge 智造经纬 · ${esc(title)} · 生产线布局设计报告</title><style>
   @page{size:A4;margin:14mm 15mm}
   *{box-sizing:border-box;print-color-adjust:exact;-webkit-print-color-adjust:exact}
   body{margin:0;background:#eaf0f0;color:#203945;font:14px/1.62 "Microsoft YaHei",system-ui,sans-serif;overflow-wrap:anywhere}

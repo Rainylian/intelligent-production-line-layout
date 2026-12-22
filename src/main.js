@@ -3,7 +3,7 @@ import {inspectionLines} from './agents/inspection.js';
 import {groupItem,capacityRows,deviceCount} from './agents/capacity.js';
 import {workflowUI} from './agents/workflowUI.js';
 import {spatialTools} from './agents/spatial.js';
-import {openReport} from './agents/report.js';
+import {openReport} from './agents/report.js?v=18.76-lineforge';
 import {relationsOf,describeRel} from './agents/relations.js';
 import {showDecision,decisionText} from './agents/decision.js';
 import {guideSteps} from './agents/guide.js';
@@ -53,7 +53,7 @@ function linePanel() {
 function renderShell(content) {
   const order=[0,1,2,4,5], step=order.indexOf(state.stage);
   const tips=['先选生产线类型，再点击“分析需求”。可以直接使用预填示例。','在这里添加第二条生产线。切换标签可单独更换设备或拖动工序。请先处理工艺检查中列出的所有问题。','填写厂房尺寸，按需添加设施。没有固定障碍物时可直接继续。','生成方案后点击方案名称切换布局。拖动设备可修改位置，红色问题需要先解决。','点击方案卡片查看平面图。调整偏好会更新推荐，请手动选择要保存的方案。'];
-  app.innerHTML = `<header class="top"><div class="logo">⬡</div><div><b>产线智设</b><small>生产线布局设计</small></div><span class="top-status">第 ${step+1} 步 / 共 5 步</span><button class="outline" id="help" aria-expanded="false">操作帮助</button></header>
+  app.innerHTML = `<header class="top"><div class="logo">⬡</div><div><b>LineForge 智造经纬</b><small>生产线布局设计</small></div><span class="top-status">第 ${step+1} 步 / 共 5 步</span><button class="outline" id="help" aria-expanded="false">操作帮助</button></header>
     <main>${projectBar()}<div class="workspace-grid"><nav class="stages"><div class="rail-label">设计流程 <small>${step+1} / 5</small></div>${stages.map((name,i)=>
       `<button data-stage="${order[i]}" ${order[i]>state.unlocked?'disabled':''} class="stage ${i===step?'current':i<step?'passed':''}" ${i===step?'aria-current="step"':''}><i>${i<step?'✓':i+1}</i><span>${name}</span><em>${i===step?'当前':order[i]>state.unlocked?'待开始':'可查看'}</em></button>`).join('')}</nav>
     <div class="stage-content"><aside id="tips" hidden>${tips[step]}</aside>${content}
